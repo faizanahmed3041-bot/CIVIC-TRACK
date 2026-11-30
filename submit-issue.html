@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicTrack â€” Report an Issue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="report-page">
+    <div class="report-card">
+      <header><a href="dashboard.html">â† Back to dashboard</a><h1>Report a Civic Issue</h1><p>Share the problem and location so it can be tracked by the operations team.</p></header>
+      <form id="complaintForm">
+        <label>Name<input id="name" placeholder="Enter your name" required></label>
+        <label>Issue Category<select id="category" required><option value="">Select issue category</option><option>Streetlight</option><option>Road Damage</option><option>Garbage</option><option>Blocked Drain</option></select></label>
+        <label class="full">Location<input id="location" placeholder="Street, landmark or area" required></label>
+        <label class="full">Description<textarea id="description" placeholder="Describe the issue in detail" required></textarea></label>
+        <p id="message"></p><button type="submit">Submit Complaint</button>
+      </form>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicTrack â€” Operations Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand"><div class="brand-mark">CT</div><div><strong>CIVIC<span>TRACK</span></strong><small>Community Operations</small></div></div>
+        <nav class="side-nav">
+          <a class="nav-item active" href="dashboard.html"><span class="nav-icon">â–¦</span><span>Dashboard</span></a>
+          <a class="nav-item" href="#live"><span class="nav-icon">â—‰</span><span>Live Monitoring</span></a>
+          <a class="nav-item" href="#complaints"><span class="nav-icon">â–±</span><span>Complaints</span></a>
+          <a class="nav-item" href="#reports"><span class="nav-icon">â–¥</span><span>Reports</span></a>
+          <a class="nav-item" href="admin.html"><span class="nav-icon">â–£</span><span>Admin</span></a>
+          <a class="nav-item" href="submit-issue.html"><span class="nav-icon">ï¼‹</span><span>Submit Issue</span></a>
+          <button class="nav-item nav-button" id="settingsButton" type="button"><span class="nav-icon">âš™</span><span>Settings</span></button>
+        </nav>
+        <a class="logout" id="logoutButton" href="login.html"><span>â†ª</span> Logout</a>
+      </aside>
+
+      <main class="dashboard-main">
+        <header class="topbar">
+          <button class="menu-button" id="menuButton" aria-label="Toggle menu" aria-expanded="true">â˜°</button>
+          <div class="search"><span>âŒ•</span><input id="dashboardSearch" type="search" placeholder="Search complaints"></div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="refreshButton" type="button" aria-label="Refresh dashboard">â†»</button>
+            <button class="icon-button" id="themeButton" type="button" aria-label="Toggle theme">â—</button>
+            <button class="icon-button" id="notificationButton" type="button" aria-label="Notifications">â™§<i></i></button>
+            <button class="icon-button" id="topSettingsButton" type="button" aria-label="Settings">âš™</button>
+            <button class="profile" id="profileButton" type="button" aria-label="Profile"><span>DP</span><div><strong>Operations</strong><small>Administrator</small></div></button>
+            <a class="submit-issue-button" href="submit-issue.html"><span>ï¼‹</span> Submit Issue</a>
+          </div>
+        </header>
+        <div class="dashboard-content">
+          <section class="overview-grid">
+            <article class="summary-card">
+              <div class="summary-stat"><div class="stat-icon pending">â—·</div><div><strong id="pendingCount">0</strong><span>Pending</span><small>Last 7 days</small></div></div>
+              <div class="summary-stat"><div class="stat-icon progress">â†»</div><div><strong id="progressCount">0</strong><span>In Progress</span><small>Last 7 days</small></div></div>
+              <div class="summary-stat"><div class="stat-icon solved">â˜‘</div><div><strong id="resolvedCount">0</strong><span>Solved</span><small>Last 7 days</small></div></div>
+            </article>
+            <article class="service-card"><div class="radial" id="serviceRing"><div><strong id="serviceLevel">76%</strong><span>Service Level</span><small>Target 75%</small></div></div></article>
+            <article class="rating-card"><div class="rating-face">â˜»</div><strong>4.6</strong><small>Feedback Rating</small></article>
+          </section>
+
+          <section class="chart-card" id="live"><div class="chart-header"><div><small>Complaint activity</small><h1>Total Complaints</h1></div><select id="periodSelect"><option>Last 14 days</option><option>Last 7 days</option><option>Last 30 days</option></select></div><div class="chart-wrap"><canvas id="complaintsChart"></canvas></div></section>
+
+          <section class="lower-grid" id="complaints">
+            <article class="panel recent-panel"><div class="panel-header"><h2>Recent Complaints</h2><div class="panel-actions"><button class="small-action-button" id="exportButton" type="button" title="Export complaints">â‡©</button><button class="more-button" id="complaintsMore" type="button">â€¢â€¢â€¢</button></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Name</th><th>Category</th><th>Status</th></tr></thead><tbody id="complaintsRows"></tbody></table></div></article>
+            <article class="panel category-panel" id="reports"><div class="panel-header"><h2>Complaints in Category</h2><button class="more-button" id="reportsMore" type="button">â€¢â€¢â€¢</button></div><div id="categoryBars"></div></article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <div class="action-popover" id="actionPopover" role="dialog" aria-live="polite"></div>
+    <div class="dashboard-toast" id="dashboardToast" role="status"></div>
+    <div class="profile-menu" id="profileMenu" role="menu" aria-label="Profile menu">
+      <div class="profile-menu-head"><span id="profileMenuAvatar">OP</span><div><strong id="profileMenuName">Operations</strong><small id="profileMenuEmail">Administrator</small></div></div>
+      <button type="button" id="viewProfileButton" role="menuitem"><span>â—‰</span><b>View profile</b></button>
+      <button type="button" id="accountSettingsButton" role="menuitem"><span>âš™</span><b>Account settings</b></button>
+      <div class="profile-menu-divider"></div>
+      <button class="profile-logout" id="topLogoutButton" type="button" role="menuitem"><span>â†ª</span><b>Log out</b></button>
+    </div>
+    <dialog class="account-modal" id="accountModal">
+      <div class="account-modal-card">
+        <button class="account-modal-close" id="accountModalClose" type="button" aria-label="Close">Ã—</button>
+        <div class="account-modal-avatar" id="accountModalAvatar">OP</div>
+        <div class="account-modal-status"><i></i> Active session</div>
+        <h2 id="accountModalName">Operations</h2>
+        <p id="accountModalEmail">Administrator account</p>
+        <div class="account-modal-stats">
+          <div><strong>3</strong><span>Complaints</span></div>
+          <div><strong>Admin</strong><span>Role</span></div>
+          <div><strong>Today</strong><span>Last login</span></div>
+        </div>
+        <div class="account-modal-actions">
+          <button type="button" id="accountModalCancel">Stay signed in</button>
+          <button class="account-modal-logout" type="button" id="accountModalLogout"><span>â†ª</span> Log out</button>
+        </div>
+      </div>
+    </dialog>
+    <script src="script.js"></script>
+  </body>
+</html>

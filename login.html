@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicTrack â€” Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-brand">
+      <div class="login-brand-inner">
+        <div class="login-mark">CT</div>
+        <h1>Civic<span>Track</span></h1>
+        <p>Community Operations Portal</p>
+      </div>
+      <div class="login-illustration">
+        <div class="illustration-card card-one"><span>â—·</span><div><b>Live tracking</b><small>Complaint progress</small></div></div>
+        <div class="illustration-card card-two"><span>â˜‘</span><div><b>Fast resolution</b><small>Community support</small></div></div>
+      </div>
+    </section>
+
+    <section class="login-panel">
+      <form class="login-form" id="loginForm">
+        <div class="login-heading">
+          <small>WELCOME BACK</small>
+          <h2>Sign in to CivicTrack</h2>
+          <p>Enter your account details to open the operations dashboard.</p>
+        </div>
+        <label>Email address
+          <input id="loginEmail" type="email" autocomplete="username" placeholder="name@example.com" required>
+        </label>
+        <label>Password
+          <div class="password-field">
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            <button id="togglePassword" type="button" aria-label="Show password">â—‰</button>
+          </div>
+        </label>
+        <div class="login-options">
+          <label class="remember"><input id="rememberMe" type="checkbox"> <span>Remember me</span></label>
+          <button class="forgot-button" type="button">Forgot password?</button>
+        </div>
+        <p id="loginMessage" class="login-message" role="alert"></p>
+        <button class="login-submit" type="submit">Sign In <span>â†’</span></button>
+        <p class="login-footer">New to CivicTrack? <a href="index.html">Submit a public issue</a></p>
+      </form>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
